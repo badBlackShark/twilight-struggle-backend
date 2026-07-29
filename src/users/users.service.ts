@@ -12,8 +12,10 @@ import {
 
 const DISCORD_USER_ID_PATTERN = /^\d{17,20}$/;
 
-export function parseDiscordUserId(value: string): bigint | null {
-  const trimmed = value.trim();
+export function parseDiscordUserId(value?: string | null): bigint | null | undefined {
+  if (value === undefined) return undefined;
+
+  const trimmed = value?.trim();
 
   if (!trimmed) return null;
 
@@ -312,10 +314,7 @@ export class UsersService {
   }
 
   async updateUser(userId: string, userData: UpdateUserDto): Promise<{ success: boolean; error?: string }> {
-    const discordUserId =
-      userData.discord_user_id === undefined
-        ? undefined
-        : parseDiscordUserId(userData.discord_user_id);
+    const discordUserId = parseDiscordUserId(userData.discord_user_id);
 
     try {
       await this.databaseService.users.update({

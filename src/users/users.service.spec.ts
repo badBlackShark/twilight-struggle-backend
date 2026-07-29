@@ -154,6 +154,12 @@ describe('UsersService.updateUser with a Discord User ID', () => {
     expect(writtenData().discord_user_id).toBeUndefined();
   });
 
+  it('clears the column when the value is null', async () => {
+    await service.updateUser(SESSION_USER_ID, { ...profile, discord_user_id: null });
+
+    expect(writtenData().discord_user_id).toBeNull();
+  });
+
   it.each([
     ['too short', '1234567890123456'],
     ['too long', '123456789012345678901'],

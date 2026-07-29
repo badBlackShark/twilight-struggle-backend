@@ -69,7 +69,7 @@ export interface UpdateUserDto {
   firstName?: string;
   lastName?: string;
   playdek_name?: string;
-  discord_user_id?: string;
+  discord_user_id?: string | null;
   phone?: string;
   preferredGamingPlatform?: string;
   preferredGameDuration?: string;
